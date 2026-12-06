@@ -14,6 +14,17 @@ RETURNING *;`, [
     return rows[0];
   },
 
+  // RC-001: indica el tipo del usuario y si tiene al menos un lugar verificado.
+  estadoVerificacionPorUsuario: async (usuario_id) => {
+    const { rows } = await pool.query(`SELECT u.tipo_usuario,
+       COALESCE(BOOL_OR(l.verificado), FALSE) AS tiene_lugar_verificado
+FROM usuarios u
+LEFT JOIN lugares l ON l.usuario_id = u.id
+WHERE u.id = $1
+GROUP BY u.tipo_usuario;`, [usuario_id]);
+    return rows[0] || null;
+  },
+
   // Busca un lugar por su identificador.
   obtenerPorId: async (id) => {
     const { rows } = await pool.query(`SELECT * FROM lugares WHERE id = $1;`,[id]);

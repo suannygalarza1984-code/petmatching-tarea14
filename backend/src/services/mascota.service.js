@@ -1,5 +1,7 @@
 const RepositorioMascota = require('../repositories/mascota.repository');
 const ServicioRaza = require('./raza.service');
+const RepositorioLugar = require('../repositories/lugar.repository');
+const { exigirVerificacion } = require('../utils/reglas-verificacion');
 const TIPOS_VALIDOS = [
   'perro',
   'gato',
@@ -65,6 +67,9 @@ function normalizarVacunado(vacunado) {
 const ServicioMascota = {
 
   async crearMascota(usuario_id, datos) {
+
+    // RC-001: refugios y veterinarias deben estar verificados para registrar mascotas.
+    exigirVerificacion(await RepositorioLugar.estadoVerificacionPorUsuario(usuario_id));
 
     if (datos.tipo) {
       datos.tipo = normalizarTipo(datos.tipo);
