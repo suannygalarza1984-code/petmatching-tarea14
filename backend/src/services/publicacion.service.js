@@ -1,5 +1,7 @@
 const { RepositorioPublicacion, RepositorioLike, RepositorioComentario, RepositorioComentarioLike } = require('../repositories/publicacion.repository');
 const ServicioNotificacion = require('./notificacion.service');
+const RepositorioLugar = require('../repositories/lugar.repository');
+const { exigirVerificacion } = require('../utils/reglas-verificacion');
 
 // El frontend manda: tipo = 'mascota' | 'campana' | 'busqueda'
 // La BD usa:         tipo_publicacion = 'general' | 'adopcion' | 'campana' | 'busqueda'
@@ -19,6 +21,9 @@ function normalizarTipo(tipo) {
 const ServicioPublicacion = {
 
   async crearPublicacion(usuario_id, data) {
+    // RC-001: refugios y veterinarias deben estar verificados para publicar.
+    exigirVerificacion(await RepositorioLugar.estadoVerificacionPorUsuario(usuario_id));
+
     // La columna en la BD se llama 'tipo' (tipo tipo_publicacion)
     const tipo      = normalizarTipo(data.tipo || data.tipo_publicacion);
     const contenido = data.contenido || null;
