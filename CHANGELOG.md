@@ -2,7 +2,7 @@
 
 Todos los cambios relevantes de PetMatching se documentan en este archivo. El formato sigue Keep a Changelog y el proyecto usa versionado semántico.
 
-## [1.0.1] - 2026-11-29
+## [1.0.1] - 2026-12-07
 
 ### Corregido
 - La verificación de organizaciones ahora condiciona el registro de mascotas y las publicaciones. Un refugio o una veterinaria sin verificar recibe un error 403 con un mensaje claro. Cierra el defecto D-04 y la condición CL-01 de la auditoría. Incidencia #1.
@@ -14,7 +14,7 @@ Todos los cambios relevantes de PetMatching se documentan en este archivo. El fo
 
 ### Cambiado
 - La versión del frontend pasa de 0.0.0 a 1.0.1 y se alinea con la del backend.
-- El script database/crear-admin.sql ya no trae credenciales reales.
+
 
 ### Pospuesto y rechazado
 - Notificaciones en tiempo real y configurables, incidencia #2, pospuesta para la versión 1.1.0.
